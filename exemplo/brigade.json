@@ -1,0 +1,41 @@
+{
+  "covers": 180,
+  "service_minutes": 150,
+  "stations": [
+    {
+      "name": "Grill",
+      "role": "chef de partie",
+      "capacity_per_hour": 45,
+      "staff": 2,
+      "share": 0.8
+    },
+    {
+      "name": "Saute",
+      "role": "chef de partie",
+      "capacity_per_hour": 35,
+      "staff": 1,
+      "share": 0.6
+    },
+    {
+      "name": "Garde manger",
+      "role": "commis",
+      "capacity_per_hour": 60,
+      "staff": 1,
+      "share": 0.5
+    },
+    {
+      "name": "Pastry",
+      "role": "pastry cook",
+      "capacity_per_hour": 30,
+      "staff": 1,
+      "share": 0.4
+    },
+    {
+      "name": "Pass",
+      "role": "expediter",
+      "capacity_per_hour": 90,
+      "staff": 1,
+      "share": 1.0
+    }
+  ]
+}
