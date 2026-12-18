@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>ara1955 · Kitchen Brigade Notebook</title>
+<style>
+*{box-sizing:border-box} body{margin:0;font-family:system-ui,-apple-system,'Segoe UI',sans-serif;background:#0b0f17;color:#e8edf5;min-height:100vh}
+body::before{content:'';position:fixed;inset:0;background:radial-gradient(900px 500px at 85% -10%,#34d39933,transparent 60%),radial-gradient(700px 420px at -10% 110%,#34d39922,transparent 60%);pointer-events:none}
+.wrap{max-width:1180px;margin:0 auto;padding:28px 20px 48px;position:relative}
+header{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-start;justify-content:space-between}
+.badge{display:inline-block;padding:5px 14px;border:1px solid #34d399;color:#34d399;border-radius:999px;font-weight:700;letter-spacing:.08em;font-size:13px}
+h1{font-size:clamp(30px,5vw,52px);margin:12px 0 6px;line-height:1.05}
+.slogan{color:#9fb0c7;font-size:clamp(15px,2.4vw,19px);margin:0;max-width:640px}
+.langs{display:flex;gap:8px;flex-wrap:wrap}
+.langs button{background:rgba(255,255,255,.06);color:#9fb0c7;border:1px solid #26344c;border-radius:999px;padding:9px 18px;font-weight:700;cursor:pointer;backdrop-filter:blur(8px)}
+.langs button.on{background:#34d399;color:#0b0f17;border-color:#34d399}
+.hero{margin:26px 0;padding:26px;border-radius:24px;background:rgba(255,255,255,.045);border:1px solid #26344c;backdrop-filter:blur(14px);box-shadow:0 24px 60px rgba(0,0,0,.45)}
+.rail{height:10px;border-radius:6px;background:linear-gradient(90deg,#34d399,#0ea5a4);box-shadow:0 6px 18px rgba(52,211,153,.45)}
+.tickets{display:flex;gap:14px;flex-wrap:wrap;margin-top:0}
+.ticket{flex:1 1 150px;background:#f4f1e6;color:#1c2430;border-radius:4px 4px 14px 14px;padding:26px 16px 16px;position:relative;transform:rotate(-1.2deg);box-shadow:0 14px 30px rgba(0,0,0,.4)}
+.ticket:nth-child(2n){transform:rotate(1.4deg)} .ticket::before{content:'';position:absolute;top:-16px;left:50%;width:14px;height:22px;margin-left:-7px;border:3px solid #9fb0c7;border-bottom:0;border-radius:8px 8px 0 0}
+.ticket b{font-size:30px;color:#047857;display:block}.ticket span{font-size:12px;text-transform:uppercase;letter-spacing:.08em;color:#5b6572}
+.heroBig{font-size:clamp(44px,8vw,84px);font-weight:900;color:#34d399;line-height:1}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:16px;margin:20px 0}
+.card{background:rgba(255,255,255,.045);border:1px solid #26344c;border-radius:20px;padding:20px;backdrop-filter:blur(12px)}
+.card b{display:block;font-size:40px;color:#34d399;line-height:1}
+.card span{color:#9fb0c7;font-size:13px;text-transform:uppercase;letter-spacing:.07em}
+.cols{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:16px}
+label{font-weight:700;display:block;margin-bottom:10px}
+textarea{width:100%;min-height:260px;background:#0e1626;color:#dbe7f5;border:1px solid #26344c;border-radius:16px;padding:14px;font-family:ui-monospace,Menlo,monospace;font-size:13px}
+pre{background:#0e1626;border:1px solid #26344c;border-radius:16px;padding:14px;overflow:auto;min-height:260px;font-size:13px;margin:0;white-space:pre-wrap;word-break:break-word}
+.run{margin-top:14px;background:#34d399;color:#0b0f17;border:0;border-radius:999px;padding:13px 30px;font-weight:800;font-size:16px;cursor:pointer}
+.note{margin-top:22px;padding:16px 20px;border-left:4px solid #34d399;background:rgba(255,255,255,.04);border-radius:0 16px 16px 0;color:#c6d3e6}
+footer{color:#71839e;margin-top:30px;font-size:14px}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header>
+<div><span class="badge">ARA 1955</span><h1 data-i18n="title"></h1><p class="slogan" data-i18n="slogan"></p></div>
+<nav class="langs" aria-label="Language">
+<button data-lang="en">EN</button><button data-lang="pt">PT</button><button data-lang="es">ES</button>
+</nav>
+</header>
+<section class="hero"><div class="rail"></div><div class="tickets">
+<div class="ticket"><span data-i18n="stat1"></span><b id="heroValue">—</b><span>%</span></div>
+<div class="ticket"><span>Grill</span><b>64%</b><span>chef de partie</span></div>
+<div class="ticket"><span>Saute</span><b>123%</b><span>chef de partie</span></div>
+<div class="ticket"><span>Pastry</span><b>96%</b><span>pastry cook</span></div>
+<div class="ticket"><span>Pass</span><b>80%</b><span>expediter</span></div></div></section>
+<section class="grid" id="stats"></section>
+<section class="cols">
+<div class="card"><label for="inp" data-i18n="inputLabel"></label><textarea id="inp" spellcheck="false"></textarea>
+<button class="run" id="run" data-i18n="run"></button></div>
+<div class="card"><label data-i18n="resultLabel"></label><pre id="out"></pre></div>
+</section>
+<p class="note" data-i18n="disclaimer"></p>
+<footer data-i18n="footer"></footer>
+</div>
+<script>
+const I18N = {
+ "en": {
+  "title": "Kitchen Brigade Notebook",
+  "slogan": "Roles, stations and service load on one pass rail — see the bottleneck before service starts.",
+  "inputLabel": "Service plan (JSON)",
+  "run": "Check the brigade",
+  "resultLabel": "Service notebook",
+  "disclaimer": "Planning aid only: capacities are your own estimates. Real service depends on menu mix, equipment and team experience — adjust with your head chef's judgement.",
+  "footer": "ara1955 · local-first · 127.0.0.1:19550 · EN/PT/ES",
+  "error": "Could not run:",
+  "stat1": "Bottleneck load %",
+  "stat2": "Covers",
+  "stat3": "Tickets / 15 min",
+  "stat4": "Overloaded stations"
+ },
+ "pt": {
+  "title": "Caderno da Brigada de Cozinha",
+  "slogan": "Funções, praças e carga do serviço numa régua de comandas — veja o gargalo antes de abrir.",
+  "inputLabel": "Plano do serviço (JSON)",
+  "run": "Conferir a brigada",
+  "resultLabel": "Caderno do serviço",
+  "disclaimer": "Ajuda de planejamento apenas: as capacidades são estimativas suas. O serviço real depende do cardápio, dos equipamentos e da experiência da equipe — ajuste com o julgamento do chef.",
+  "footer": "ara1955 · local-first · 127.0.0.1:19550 · EN/PT/ES",
+  "error": "Não foi possível executar:",
+  "stat1": "Carga do gargalo %",
+  "stat2": "Clientes (covers)",
+  "stat3": "Comandas / 15 min",
+  "stat4": "Praças sobrecarregadas"
+ },
+ "es": {
+  "title": "Cuaderno de la Brigada de Cocina",
+  "slogan": "Roles, partidas y carga del servicio en una barra de comandas — ve el cuello de botella antes de abrir.",
+  "inputLabel": "Plan del servicio (JSON)",
+  "run": "Revisar la brigada",
+  "resultLabel": "Cuaderno del servicio",
+  "disclaimer": "Solo ayuda de planificación: las capacidades son tus estimaciones. El servicio real depende del menú, el equipo y la experiencia — ajústalo con el criterio del chef.",
+  "footer": "ara1955 · local-first · 127.0.0.1:19550 · EN/PT/ES",
+  "error": "No se pudo ejecutar:",
+  "stat1": "Carga del cuello de botella %",
+  "stat2": "Comensales",
+  "stat3": "Comandas / 15 min",
+  "stat4": "Partidas sobrecargadas"
+ }
+};
+const DEMO_INPUT = {
+ "covers": 180,
+ "service_minutes": 150,
+ "stations": [
+  {
+   "name": "Grill",
+   "role": "chef de partie",
+   "capacity_per_hour": 45,
+   "staff": 2,
+   "share": 0.8
+  },
+  {
+   "name": "Saute",
+   "role": "chef de partie",
+   "capacity_per_hour": 35,
+   "staff": 1,
+   "share": 0.6
+  },
+  {
+   "name": "Garde manger",
+   "role": "commis",
+   "capacity_per_hour": 60,
+   "staff": 1,
+   "share": 0.5
+  },
+  {
+   "name": "Pastry",
+   "role": "pastry cook",
+   "capacity_per_hour": 30,
+   "staff": 1,
+   "share": 0.4
+  },
+  {
+   "name": "Pass",
+   "role": "expediter",
+   "capacity_per_hour": 90,
+   "staff": 1,
+   "share": 1.0
+  }
+ ]
+};
+const STAT_KEYS = ["bottleneck_load_pct", "covers", "tickets_per_15min", "overloaded_stations"];
+let lang = localStorage.getItem('ara1955-lang') || 'en';
+if (!I18N[lang]) lang = 'en';
+let last = null;
+function applyLang() {
+  document.documentElement.lang = lang === 'pt' ? 'pt-BR' : lang;
+  document.querySelectorAll('[data-i18n]').forEach(el => { el.textContent = I18N[lang][el.dataset.i18n] || ''; });
+  document.querySelectorAll('.langs button').forEach(b => b.classList.toggle('on', b.dataset.lang === lang));
+  renderStats();
+}
+function renderStats() {
+  const box = document.getElementById('stats'); box.innerHTML = '';
+  STAT_KEYS.forEach((k, i) => {
+    const d = document.createElement('div'); d.className = 'card';
+    const v = last && last[k] !== undefined ? last[k] : '—';
+    d.innerHTML = '<b></b><span></span>';
+    d.querySelector('b').textContent = v;
+    d.querySelector('span').textContent = I18N[lang]['stat' + (i + 1)] || k;
+    box.appendChild(d);
+  });
+  const hero = document.getElementById('heroValue');
+  if (hero && last) hero.textContent = last[STAT_KEYS[0]] !== undefined ? last[STAT_KEYS[0]] : '—';
+}
+async function run() {
+  const out = document.getElementById('out');
+  try {
+    const body = JSON.parse(document.getElementById('inp').value);
+    const r = await fetch('/api/brigade', {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(body)});
+    last = await r.json();
+    out.textContent = JSON.stringify(last, null, 2);
+  } catch (e) { out.textContent = I18N[lang].error + ' ' + e.message; }
+  renderStats();
+}
+document.querySelectorAll('.langs button').forEach(b => b.addEventListener('click', () => {
+  lang = b.dataset.lang; localStorage.setItem('ara1955-lang', lang); applyLang();
+}));
+document.getElementById('run').addEventListener('click', run);
+document.getElementById('inp').value = JSON.stringify(DEMO_INPUT, null, 2);
+applyLang();
+fetch('/api/demo').then(r => r.json()).then(d => { last = d; document.getElementById('out').textContent = JSON.stringify(d, null, 2); renderStats(); });
+</script>
+</body>
+</html>
