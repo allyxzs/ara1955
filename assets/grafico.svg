@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 760 360" font-family="sans-serif">
+<rect width="760" height="360" fill="#0b0f17"/>
+<text x="36" y="44" font-size="24" font-weight="bold" fill="#e8edf5">ara1955 · Kitchen Brigade Notebook</text>
+<text x="36" y="76" font-size="15" fill="#9fb0c7">Grill load</text>
+<rect x="36" y="84" width="223.0" height="20" rx="10" fill="#34d399"/>
+<text x="271.0" y="100" font-size="15" font-weight="bold" fill="#e8edf5">64 %</text>
+<text x="36" y="130" font-size="15" fill="#9fb0c7">Saute load</text>
+<rect x="36" y="138" width="430.0" height="20" rx="10" fill="#34d399"/>
+<text x="478.0" y="154" font-size="15" font-weight="bold" fill="#e8edf5">123.4 %</text>
+<text x="36" y="184" font-size="15" fill="#9fb0c7">Garde manger load</text>
+<rect x="36" y="192" width="209.1" height="20" rx="10" fill="#34d399"/>
+<text x="257.1" y="208" font-size="15" font-weight="bold" fill="#e8edf5">60 %</text>
+<text x="36" y="238" font-size="15" fill="#9fb0c7">Pastry load</text>
+<rect x="36" y="246" width="334.5" height="20" rx="10" fill="#34d399"/>
+<text x="382.5" y="262" font-size="15" font-weight="bold" fill="#e8edf5">96 %</text>
+<text x="36" y="292" font-size="15" fill="#9fb0c7">Pass load</text>
+<rect x="36" y="300" width="278.8" height="20" rx="10" fill="#34d399"/>
+<text x="326.8" y="316" font-size="15" font-weight="bold" fill="#e8edf5">80 %</text>
+</svg>
